@@ -11,13 +11,6 @@ if(!defined('ABSPATH')){
     echo'Look your sister';
     exit;
 }
-// 添加 session 处理函数
-function init_comment_session() {
-    if (!session_id()) {
-        session_start();
-    }
-}
-add_action('init', 'init_comment_session');
 function fuwari_comment($comment, $args = array(), $depth = 1) {
     $GLOBALS['comment'] = $comment;
     $defaults = array(
@@ -113,13 +106,9 @@ function save_private_comment_status($comment_id) {
 }
 add_action('comment_post', 'save_private_comment_status');
 
-// session
+// 评论者信息记忆（Cookie，7 天）
 function save_comment_author_info($comment_ID, $comment_approved, $commentdata) {
     if ($comment_approved !== 'spam') {
-        $_SESSION['comment_author'] = $commentdata['comment_author'];
-        $_SESSION['comment_author_email'] = $commentdata['comment_author_email'];
-        $_SESSION['comment_author_url'] = $commentdata['comment_author_url'];
-
         setcookie('author', $commentdata['comment_author'], time() + 7 * 24 * 3600, '/');
         setcookie('email', $commentdata['comment_author_email'], time() + 7 * 24 * 3600, '/');
         setcookie('url', $commentdata['comment_author_url'], time() + 7 * 24 * 3600, '/');
@@ -128,9 +117,6 @@ function save_comment_author_info($comment_ID, $comment_approved, $commentdata) 
 add_action('comment_post', 'save_comment_author_info', 10, 3);
 
 function get_comment_author_info($field) {
-    if (isset($_SESSION[$field])) {
-        return $_SESSION[$field];
-    }
     $cookie_field = str_replace('comment_', '', $field);
     if (isset($_COOKIE[$cookie_field])) {
         return $_COOKIE[$cookie_field];

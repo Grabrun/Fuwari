@@ -3,6 +3,21 @@
 本主题遵循[语义化版本 2.0.0](https://semver.org/lang/zh-CN/)：
 `主版本号.次版本号.修订号[-预发布版本]`。预发布版本（beta/rc）不代表最终 API 稳定。
 
+## [0.10.1] - 2026-12-04
+
+> **正式版发布（stable）**：修复 W3 Total Cache 页面缓存无法写入的问题。
+
+### 修复
+
+- **移除前台无条件 `session_start()`**：`core/module/fun-comments.php` 原先在 `init` 阶段对每个请求启动 PHP Session，PHP 会自动发送 `Cache-Control: no-store, no-cache, must-revalidate` 与 `Expires: 1981`，导致 W3 Total Cache 判定 `Response Cache-Control disallows storing`，页面缓存始终无法命中。
+- **评论者信息改用 Cookie 记忆**：昵称、邮箱、网址继续通过原有 7 天 Cookie（`author` / `email` / `url`）保存与回填，评论流程与表单体验不变。
+- **双域名缓存隔离**：W3TC 的 Disk 页面缓存路径本身按 Host 分目录（`page_enhanced/<host>/...`），移除 Session 后 `.cn` 与 `.top` 可各自缓存、互不污染。
+
+### 验证
+
+- 主题内已无 `session_start()` / `$_SESSION` 引用；`core/module/fun-comments.php` 通过 PHP 语法解析。
+- 生产环境复测：`.cn` 页面 0 处 `.top` 引用，`.top` 页面 0 处 `.cn` 引用；两域名字体均为同源 `200 font/woff2`。
+
 ## [0.10.0] - 2026-09-29
 
 > **正式版发布（stable）**：登录页品牌化。
