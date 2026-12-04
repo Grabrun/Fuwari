@@ -3,9 +3,9 @@
 本主题遵循[语义化版本 2.0.0](https://semver.org/lang/zh-CN/)：
 `主版本号.次版本号.修订号[-预发布版本]`。预发布版本（beta/rc）不代表最终 API 稳定。
 
-## [0.10.1] - 2026-12-04
+## [0.10.1-beta.1] - 2026-12-04
 
-> **正式版发布（stable）**：修复 W3 Total Cache 页面缓存无法写入的问题。
+> **预发布（beta）**：验证 W3 Total Cache 页面缓存修复；验证通过后发布 0.10.1 正式版。
 
 ### 修复
 
@@ -17,6 +17,7 @@
 
 - 主题内已无 `session_start()` / `$_SESSION` 引用；`core/module/fun-comments.php` 通过 PHP 语法解析。
 - 生产环境复测：`.cn` 页面 0 处 `.top` 引用，`.top` 页面 0 处 `.cn` 引用；两域名字体均为同源 `200 font/woff2`。
+- **待 beta 验证**：安装到生产后确认 W3TC 页脚不再出现 `Response Cache-Control disallows storing`，且 `.cn` / `.top` 各自命中缓存。
 
 ## [0.10.0] - 2026-09-29
 
